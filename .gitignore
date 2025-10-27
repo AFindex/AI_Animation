@@ -1,0 +1,479 @@
+# ================================================
+# UI Animation Runtime - Git Ignore File
+# ================================================
+
+# ---------------------------
+# .NET / .NET Core / .NET SDK
+# ---------------------------
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio 2015/2017 cache/options directory
+.vs/
+
+# MSTest test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NUnit
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Build Results of an ATL Project
+[Dd]ebugPS/
+[Rr]eleasePS/
+dlldata.c
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+**/Properties/launchSettings.json
+
+# Package Files
+*.nupkg
+*.snupkg
+*.spkg
+*.pfx
+*.vsix
+*.cab
+
+# ---------------------------
+# Visual Studio Code
+# ---------------------------
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ---------------------------
+# Unity Game Engine
+# ---------------------------
+# Unity generated file
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+
+# Unity3D generated meta files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D generated file on crash reports
+sysinfo.txt
+
+# Builds
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Crashlytics generated file
+crashlytics-build.properties
+
+# Packed Addressables
+[Aa]ssets/[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+
+# Temporary auto-generated Android Assets
+[Aa]ssets/[Ss]treamingAssets/aa.meta
+[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# ---------------------------
+# Rider
+# ---------------------------
+.idea/
+*.sln.iml
+**/.idea/
+**/.idea/*
+
+# ---------------------------
+# User-specific files
+# ---------------------------
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio cache files
+# files ending in .cache can be ignored
+*_cache/
+# but keep track of directories ending in .cache
+!?*._cache/
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# ---------------------------
+# MonoDevelop / Xamarin Studio
+# ---------------------------
+*.userprefs
+
+# ---------------------------
+# Windows image file caches
+# ---------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# ---------------------------
+# Linux / Unix
+# ---------------------------
+*~
+.directory
+.Trash-*
+
+# ---------------------------
+# macOS
+# ---------------------------
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Icon must end with two \r
+Icon
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ---------------------------
+# Backup & Version Control
+# ---------------------------
+*.orig
+*.bak
+*.swp
+*~.nib
+*.tmp
+*.tmp_proj
+*_i.c
+*pch.c
+*.exe
+*.pch
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svd
+*.pyc
+*.pyo
+
+# ---------------------------
+# Windows thumbnail cache files
+# ---------------------------
+Thumbs.db:encryptable
+Thumbs.db
+Thumbs.db:encryptable
+Thumbs.db
+*.tmp
+
+# ---------------------------
+# Folder config file
+# ---------------------------
+[Dd]esktop.ini
+
+# ---------------------------
+# Recycle Bin used on file shares
+# ---------------------------
+$RECYCLE.BIN/
+
+# ---------------------------
+# VS Code
+# ---------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# ---------------------------
+# Local History for Visual Studio Code
+# ---------------------------
+.history/
+
+# ---------------------------
+# Windows thumbnail cache files
+# ---------------------------
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# ---------------------------
+# .NET Core
+# ---------------------------
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# ---------------------------
+# Windows
+# ---------------------------
+# Convenience copy files
+CopyFiles.bat
+
+# ---------------------------
+# JetBrains Rider
+# ---------------------------
+.idea/
+*.sln.iml
+.idea/
+.idea/*
+!.idea/runConfigurations/
+.idea/gradle.xml
+.idea/libraries/
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+.idea/libraries
+
+# ---------------------------
+# Sublime Text
+# ---------------------------
+*.sublime-workspace
+*.sublime-project
+
+# ---------------------------
+# Backup files
+# ---------------------------
+*.bak
+*.orig
+*.tmp
+
+# ---------------------------
+# Test projects and temp files
+# ---------------------------
+**/TestTemp/**
+**/bin/Debug/net*/
+**/bin/Release/net*/
+**/obj/Debug/net*/
+**/obj/Release/net*/
+
+# ---------------------------
+# Project-specific
+# ---------------------------
+
+# Test executables
+TestAnimation.exe
+SimpleDemo.exe
+
+# Output directories
+Output/
+Temp/
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# ---------------------------
+# Custom additions for this project
+# ---------------------------
+
+# Preview tool specific
+PreviewTool/bin/Debug/net6.0-windows/
+PreviewTool/obj/Debug/net6.0-windows/
+
+# Unity specific (if used)
+# [Aa]ssets/External/
+# [Pp]lugins/Editor/
+
+# ---------------------------
+# JetBrains Rider
+# ---------------------------
+.idea/
+*.sln.iml
+.idea/gradle.xml
+.idea/libraries
+.idea/assetWizardSettings.xml
+.idea/dictionaries
+
+# ---------------------------
+# Sublime Text
+# ---------------------------
+*.sublime-workspace
+*.sublime-project
+
+# ---------------------------
+# Backup files
+# ---------------------------
+*.bak
+*.orig
+*.tmp
+
+# ---------------------------
+# Test executables
+# ---------------------------
+*.exe
+*.dll
+*.pdb
+*.mdb
+
+# ---------------------------
+# Documentation output
+# ---------------------------
+doc/
+docs/xml/
+docs/html/
+
+# ---------------------------
+# Package repositories
+# ---------------------------
+packages/
+**/packages/*
+!**/packages/build/
+
+# ---------------------------
+# NuGet
+# ------------------------===
+packages/
+**/packages/*.nuspec
+**/packages/*.nupkg
+**/packages/*.snupkg
+**/*project.lock.json
+
+# ---------------------------
+# Windows
+# ---------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---------------------------
+# macOS
+# ---------------------------
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DS_Store
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# ---------------------------
+# Linux
+# ---------------------------
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ---------------------------
+# Vim
+# ---------------------------
+*.swp
+*.swo
+*~
+
+# ---------------------------
+# Emacs
+# ---------------------------
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ---------------------------
+# Finale
+# ---------------------------
+*.mak
+*. facilitation files
+
+# ---------------------------
+# Lokalise
+# ---------------------------
+*.lokalise.yml
+
+# ---------------------------
+# NetBeans
+# ---------------------------
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# ---------------------------
+# KDevelop
+# ---------------------------
+*.kdev4
+
+# ---------------------------
+# Kate
+# ---------------------------
+.*#
+
+# ---------------------------
+# TextMate
+# ---------------------------
+TextMate’s Unix channels are not properly integrated.
+
+# ---------------------------
+# End of .gitignore
+# ---------------------------

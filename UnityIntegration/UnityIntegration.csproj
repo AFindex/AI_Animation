@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <PackageId>UIAnimationRuntime.Unity</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Authors>Your Name</Authors>
+    <Description>Unity Integration for UI Animation Runtime</Description>
+    <PackageTags>unity;animation;ui</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../UIAnimationRuntime/UIAnimationRuntime.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet clean UIAnimationRuntime.sln)",
+      "Bash(dotnet build UIAnimationRuntime.sln)",
+      "Bash(dotnet run)",
+      "Bash(dotnet build PreviewTool/PreviewTool.csproj)",
+      "Bash(csc -reference:UIAnimationRuntime/bin/Debug/net6.0/UIAnimationRuntime.dll TestAnimation.cs -out:TestAnimation.exe)",
+      "Bash(mono TestAnimation.exe)",
+      "Bash(dotnet clean)",
+      "Bash(dotnet build)",
+      "Bash(timeout 30 dotnet run)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
