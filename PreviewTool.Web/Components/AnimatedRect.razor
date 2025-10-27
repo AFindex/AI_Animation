@@ -1,0 +1,19 @@
+@namespace PreviewTool.Web.Components
+@using UIAnimationRuntime.Core
+
+<div class="preview-surface">
+    <div class="rect" style="left:@(Position.X - 50)px; top:@(Position.Y - 50)px; opacity:@Alpha; transform:@TransformCss;">
+    </div>
+    @ChildContent
+
+</div>
+
+@code {
+    [Parameter] public Vector2 Position { get; set; }
+    [Parameter] public Vector2 Scale { get; set; }
+    [Parameter] public float Alpha { get; set; }
+    [Parameter] public float Rotation { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string TransformCss => $"rotate({Rotation}deg) scale({Scale.X},{Scale.Y})";
+}

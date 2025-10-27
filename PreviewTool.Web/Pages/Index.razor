@@ -1,0 +1,181 @@
+@page "/"
+@inject PreviewService Preview
+@inject AnimationStorage Storage
+
+<div class="layout">
+    <div class="left">
+        <div class="heading">动画列表</div>
+        <div class="list">
+            @foreach (var name in RegisteredNames)
+            {
+                <div class="list-item @(name == SelectedName ? "active" : null)" @onclick="(() => LoadAnimation(name))">@name</div>
+            }
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+            <button class="btn" disabled="@(!CanPlay)" @onclick="Play">播放</button>
+            <button class="btn" disabled="@(!CanPause)" @onclick="Pause">暂停</button>
+            <button class="btn" @onclick="Stop">停止</button>
+        </div>
+
+        <div class="row">
+            <label>循环播放</label>
+            <input type="checkbox" checked="@Preview.IsLooping" @onchange="OnLoopChanged" />
+        </div>
+
+        <div class="row">
+            <label>播放速度</label>
+            <input type="range" min="0" max="3" step="0.1" value="@Preview.Speed" @oninput="OnSpeedInput" />
+            <span style="margin-left:8px;">@Preview.Speed.ToString("F1")x</span>
+        </div>
+
+        <div class="heading">时间轴</div>
+        <Timeline Duration="@Duration" CurrentTime="@CurrentTime" NormalizedTicks="@KeyframeTicks"
+            OnSeek="OnSeekTimeline" />
+
+        <div class="heading">加载/导出</div>
+        <div class="row">
+            <input type="file" accept="application/json" @onchange="OnImport" />
+            <button class="btn" disabled="@(SelectedName == null)" @onclick="Export">导出JSON</button>
+        </div>
+
+        <div class="heading">创建示例动画</div>
+        <div class="row"><button class="btn" @onclick="CreateMove">移动动画</button></div>
+        <div class="row"><button class="btn" @onclick="CreateFade">淡入动画</button></div>
+        <div class="row"><button class="btn" @onclick="CreatePulse">脉冲动画</button></div>
+        <div class="row"><button class="btn" @onclick="CreateBounce">弹跳动画</button></div>
+        <div class="row"><button class="btn" @onclick="CreateComposite">组合动画</button></div>
+    </div>
+
+    <div class="right">
+        <div class="meta">
+            <div class="name">@SelectedName</div>
+            <div class="duration">时长: @Duration.ToString("F2")s</div>
+        </div>
+        <AnimatedRect Position="@Preview.Position" Scale="@Preview.Scale" Alpha="@Preview.Alpha"
+            Rotation="@Preview.Rotation">
+            <div class="meta">
+                <div class="name">@SelectedName</div>
+                <div class="duration">时长: @Duration.ToString("F2")s</div>
+            </div>
+        </AnimatedRect>
+    </div>
+</div>
+
+@code {
+    private string? SelectedName;
+    private List<string> RegisteredNames = new();
+    private List<double> KeyframeTicks = new();
+    private double Duration => Preview.CurrentAnimation?.Duration ?? 5.0;
+    private double CurrentTime => Preview.CurrentTime;
+    private bool CanPlay => Preview.CurrentAnimation != null && Preview.State != PlayState.Playing;
+    private bool CanPause => Preview.State == PlayState.Playing;
+
+    protected override void OnInitialized()
+    {
+        Preview.OnStateChanged += StateChanged;
+        RefreshNames();
+    }
+
+    private void StateChanged() => InvokeAsync(StateHasChanged);
+
+    private void RefreshNames()
+    {
+        RegisteredNames = UIAnimationRuntime.Runtime.AnimationEngineInstance.Instance.GetRegisteredAnimationNames().ToList();
+    }
+
+    private void LoadAnimation(string name)
+    {
+        SelectedName = name;
+        var anim = AnimationEngineInstance.Instance.GetAnimation(name);
+        if (anim != null)
+        {
+            Preview.Load(anim);
+            BuildTicks(anim);
+        }
+    }
+
+    private void BuildTicks(AnimationSequence anim)
+    {
+        var set = new HashSet<double>();
+        foreach (var g in anim.GetTrackGroups())
+        {
+            foreach (var t in g.GetAllTracks())
+            {
+                if (t is UIAnimationRuntime.Tracks.ITrack<float> tf)
+                    foreach (var k in tf.GetKeyframes()) set.Add(k.Time / anim.Duration);
+                if (t is UIAnimationRuntime.Tracks.ITrack<Vector2> tv)
+                    foreach (var k in tv.GetKeyframes()) set.Add(k.Time / anim.Duration);
+                if (t is UIAnimationRuntime.Tracks.ITrack<Color> tc)
+                    foreach (var k in tc.GetKeyframes()) set.Add(k.Time / anim.Duration);
+            }
+        }
+        KeyframeTicks = set.Where(x => !double.IsNaN(x) && !double.IsInfinity(x)).OrderBy(x => x).ToList();
+    }
+
+    private void Play() { Preview.Play(); }
+    private void Pause() { Preview.Pause(); }
+    private void Stop() { Preview.Stop(); }
+    private void OnLoopChanged(ChangeEventArgs e) { Preview.IsLooping = e.Value is bool b && b; }
+    private void OnSpeedInput(ChangeEventArgs e)
+    {
+        if (double.TryParse(e.Value?.ToString(), out var v)) Preview.Speed =
+    (float)v;
+    }
+    private Task OnSeekTimeline(double v) { Preview.Seek(v); return Task.CompletedTask; }
+
+    private void CreateMove()
+    {
+        var a = AnimationFactory.CreateMove("Move_Animation", 100, 250, 700, 250, 2.0, "EaseInOutQuad");
+        RegisterAndSelect(a);
+    }
+    private void CreateFade()
+    {
+        var a = AnimationFactory.CreateFadeIn("FadeIn_Animation", 1.5, "EaseInSine");
+        RegisterAndSelect(a);
+    }
+    private void CreatePulse()
+    {
+        var a = AnimationFactory.CreatePulse("Pulse_Animation", 1.0f, 1.5f, 1.0);
+        RegisterAndSelect(a);
+    }
+    private void CreateBounce()
+    {
+        var a = AnimationFactory.CreateBounce("Bounce_Animation", 100, 300, 100, 2.0, 3);
+        RegisterAndSelect(a);
+    }
+    private void CreateComposite()
+    {
+        var a = AnimationFactory.CreateComposite("Composite_Animation",
+        new Dictionary<string, object> { { "Position", new Vector2(100, 250) }, { "Scale", new Vector2(1, 1) }, { "Alpha", 1f } },
+        new Dictionary<string, object> { { "Position", new Vector2(700, 250) }, { "Scale", new Vector2(1.5f, 1.5f) }, { "Alpha", 0.5f } },
+        2.0, "EaseInOutQuad");
+        RegisterAndSelect(a);
+    }
+
+    private void RegisterAndSelect(AnimationSequence a)
+    {
+        AnimationEngineInstance.Instance.RegisterAnimation(a);
+        RefreshNames();
+        LoadAnimation(a.Name);
+    }
+
+    private async Task OnImport(ChangeEventArgs e)
+    {
+        var file = await Storage.ReadSelectedJsonAsync(e);
+        if (file == null) return;
+        var anim = UIAnimationRuntime.Serialization.AnimationSerializer.Deserialize(file);
+        AnimationEngineInstance.Instance.RegisterAnimation(anim);
+        RefreshNames();
+        LoadAnimation(anim.Name);
+    }
+
+    private void Export()
+    {
+        if (SelectedName == null) return;
+        var anim = AnimationEngineInstance.Instance.GetAnimation(SelectedName);
+        if (anim == null) return;
+        var json = UIAnimationRuntime.Serialization.AnimationSerializer.Serialize(anim, true);
+        Storage.DownloadText($"{SelectedName}.json", json, "application/json");
+    }
+}

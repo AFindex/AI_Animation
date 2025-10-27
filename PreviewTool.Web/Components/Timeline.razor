@@ -1,0 +1,25 @@
+@namespace PreviewTool.Web.Components
+
+<div class="ticks">
+  @foreach (var t in NormalizedTicks)
+  {
+        <div class="tick" style="left:@(t * 100)%"></div>
+  }
+</div>
+<input type="range" min="0" max="@Duration" step="0.01" value="@CurrentTime" @oninput="OnSeekInternal" style="width:100%" />
+<div style="text-align:center; margin-top:4px;">时间: @CurrentTime.ToString("F2")s</div>
+
+@code {
+    [Parameter] public double Duration { get; set; }
+    [Parameter] public double CurrentTime { get; set; }
+    [Parameter] public IEnumerable<double> NormalizedTicks { get; set; } = Enumerable.Empty<double>();
+    [Parameter] public EventCallback<double> OnSeek { get; set; }
+
+    private async Task OnSeekInternal(ChangeEventArgs e)
+    {
+        if (double.TryParse(e.Value?.ToString(), out var v))
+            await OnSeek.InvokeAsync(v);
+    }
+}
+
+

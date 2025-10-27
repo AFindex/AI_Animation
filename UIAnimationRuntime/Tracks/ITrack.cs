@@ -19,15 +19,6 @@ namespace UIAnimationRuntime.Tracks
     /// <typeparam name="T">动画值的类型</typeparam>
     public interface ITrack<T> : ITrack
     {
-        /// <summary>
-        /// 轨道名称，用于AI识别和组合
-        /// </summary>
-        string Name { get; }
-
-        /// <summary>
-        /// 持续时间（秒）
-        /// </summary>
-        double Duration { get; }
 
         /// <summary>
         /// 添加关键帧

@@ -45,9 +45,10 @@ UIAnimationRuntime/
 │   ├── UIAnimationBehaviour.cs  # Unity行为组件
 │   └── UnityAnimationImporter.cs # 动画导入器
 │
-├── PreviewTool/                  # 独立预览工具
-│   ├── App.xaml                 # WPF应用程序
-│   └── MainWindow.xaml          # 预览窗口
+├── PreviewTool.Web/              # 浏览器预览工具 (Blazor WASM)
+│   ├── Pages/Index.razor        # 主页面
+│   ├── Components/               # 组件（时间轴/预览矩形）
+│   └── wwwroot/                  # 静态资源
 │
 └── Examples/                     # 示例代码
     └── Program.cs               # 各种动画示例
@@ -215,17 +216,23 @@ using UIAnimationRuntime.Unity;
 AnimationImporter.ImportAndRegister("path/to/animation.json");
 ```
 
-## 🖥️ 独立预览工具
+## 🖥️ 预览工具（浏览器）
 
-运行`PreviewTool`项目可以打开一个WPF预览窗口，实时预览动画效果。
+运行`PreviewTool.Web`项目可以在浏览器中实时预览动画效果。
 
-### 功能特性：
+### 运行方式
+1. 安装WASM工具（如未安装）：`dotnet workload install wasm-tools`
+2. 运行：`dotnet run --project PreviewTool.Web`
+3. 打开控制台输出的地址
+
+### 功能特性
 - 动画列表管理
 - 播放/暂停/停止控制
-- 时间轴拖拽
+- 时间轴拖拽与关键帧刻度
 - 循环播放
 - 播放速度调节
 - 内置示例动画生成器
+- JSON 导入/导出
 
 ## 🎨 可用缓动函数
 

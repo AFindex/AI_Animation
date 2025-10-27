@@ -14,7 +14,7 @@
 UIAnimationRuntime/
 ├── UIAnimationRuntime/       # 核心运行时库
 ├── UnityIntegration/         # Unity集成
-├── PreviewTool/              # 独立预览工具
+├── PreviewTool.Web/          # 浏览器预览工具 (Blazor WASM)
 ├── Examples/                 # 示例代码
 └── Documentation/           # 文档
 ```
@@ -184,14 +184,14 @@ dotnet run
 
 这将运行预制的示例，展示各种动画效果。
 
-### 运行预览工具
+### 运行预览工具（浏览器）
 
 ```bash
-cd PreviewTool
-dotnet run
+dotnet workload install wasm-tools # 若未安装
+dotnet run --project PreviewTool.Web
 ```
 
-预览工具提供图形界面，可以实时预览动画效果。
+预览工具在浏览器中提供图形界面，可以实时预览动画效果。
 
 ## 🎮 Unity集成快速上手
 
@@ -405,6 +405,6 @@ player.AnimationComplete += (sender, args) =>
 - 查看[API文档](./Documentation/API_Documentation.md)了解更多功能
 - 运行[示例项目](./Examples/)学习更多技巧
 - 在Unity中集成动画创建游戏UI效果
-- 使用[预览工具](./PreviewTool/)快速测试动画
+- 使用预览工具（`PreviewTool.Web`）快速测试动画
 
 祝您使用愉快！🎨✨

@@ -73,7 +73,10 @@ namespace UIAnimationRuntime.Runtime
 
             player.AnimationComplete += (sender, args) =>
             {
-                _activePlayers.Remove(sender as AnimationPlayer);
+                if (sender is AnimationPlayer s)
+                {
+                    _activePlayers.Remove(s);
+                }
                 AnimationEnded?.Invoke(sender, new AnimationEventArgs(args.Animation));
             };
 
@@ -99,7 +102,10 @@ namespace UIAnimationRuntime.Runtime
 
             player.AnimationComplete += (sender, args) =>
             {
-                _activePlayers.Remove(sender as AnimationPlayer);
+                if (sender is AnimationPlayer s)
+                {
+                    _activePlayers.Remove(s);
+                }
                 AnimationEnded?.Invoke(sender, new AnimationEventArgs(args.Animation));
             };
 
